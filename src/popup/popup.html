@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Assistant</title>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>Attendance Assistant</h2>
+        <p>Manage your attendance automation</p>
+    </div>
+
+    <section class="section">
+
+        <h3>Add Course</h3>
+
+        <form id="courseForm">
+
+            <div class="form-group">
+                <label for="courseName">Course Name</label>
+                <input
+                    id="courseName"
+                    type="text"
+                    placeholder="CSE423"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="sheetUrl">Attendance Sheet URL</label>
+                <input
+                    id="sheetUrl"
+                    type="url"
+                    placeholder="https://docs.google.com/..."
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="formUrl">Google Form URL</label>
+                <input
+                    id="formUrl"
+                    type="url"
+                    placeholder="https://docs.google.com/forms/..."
+                    required>
+            </div>
+
+            <h3>Days</h3>
+
+            <div id="days">
+
+                <label>
+                    <input type="checkbox" value="Sunday">
+                    Sunday
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Monday">
+                    Monday
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Tuesday">
+                    Tuesday
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Wednesday">
+                    Wednesday
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Thursday">
+                    Thursday
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Friday">
+                    Friday
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Saturday">
+                    Saturday
+                </label>
+
+            </div>
+
+            <div class="time-row">
+
+                <div class="time-group">
+                    <label for="startTime">
+                        Start Time
+                    </label>
+
+                    <input
+                        id="startTime"
+                        type="time"
+                        required>
+                </div>
+
+                <div class="time-group">
+                    <label for="watchDuration">
+                        Watch Duration (min)
+                    </label>
+
+                    <input
+                        id="watchDuration"
+                        type="number"
+                        min="1"
+                        value="120"
+                        required>
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Save Course
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="saved-courses">
+
+        <h3>Saved Courses</h3>
+
+        <div id="coursesList"></div>
+
+    </section>
+
+    <script type="module" src="./popup.ts"></script>
+
+</body>
+
+</html>
